@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "AI Browser Gateway",
+  "version": "0.1.0",
+  "description": "Standalone AI Browser Gateway with a local mock queue. Real providers and external integrations remain disabled.",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "alarms"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Browser Gateway"
+  },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; object-src 'none'; connect-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+  }
+}

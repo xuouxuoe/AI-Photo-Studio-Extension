@@ -1,0 +1,107 @@
+{
+  "name": "Gateway v1 - synthetic pilot template (requires authorized relay)",
+  "active": false,
+  "nodes": [
+    {
+      "id": "manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "parameters": {}
+    },
+    {
+      "id": "prepare",
+      "name": "Prepare Synthetic Job",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [240, 0],
+      "parameters": {
+        "jsCode": "const { randomUUID } = require('crypto');\nconst now = Date.now();\nconst jobId = randomUUID();\nreturn [{ json: { schemaVersion: '1.0', jobId, idempotencyKey: 'n8n-pilot:' + jobId, sourceSystem: 'n8n-pilot', provider: 'mock', operation: 'text', prompt: 'Synthetic connector pilot: reply with a short test message.', attachments: [], outputType: 'text', approvalRequired: true, createdAt: new Date(now).toISOString(), expiresAt: new Date(now + 3600000).toISOString() } }];"
+      }
+    },
+    {
+      "id": "submit",
+      "name": "Submit To Authorized Relay",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 0],
+      "retryOnFail": false,
+      "parameters": {
+        "method": "POST",
+        "url": "https://relay.example.invalid/v1/jobs",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Request-Id",
+              "value": "={{ $json.jobId + ':submit:' + $execution.id }}"
+            },
+            {
+              "name": "X-Request-Timestamp",
+              "value": "={{ $now.toUTC().toISO() }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 10000,
+          "redirect": { "redirect": { "followRedirects": false } }
+        }
+      }
+    },
+    {
+      "id": "status",
+      "name": "Check Status Once",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 0],
+      "retryOnFail": false,
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://relay.example.invalid/v1/jobs/' + $('Prepare Synthetic Job').first().json.jobId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Request-Id",
+              "value": "={{ $('Prepare Synthetic Job').first().json.jobId + ':status:' + $execution.id }}"
+            },
+            {
+              "name": "X-Request-Timestamp",
+              "value": "={{ $now.toUTC().toISO() }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000,
+          "redirect": { "redirect": { "followRedirects": false } }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [{ "node": "Prepare Synthetic Job", "type": "main", "index": 0 }]
+      ]
+    },
+    "Prepare Synthetic Job": {
+      "main": [
+        [{ "node": "Submit To Authorized Relay", "type": "main", "index": 0 }]
+      ]
+    },
+    "Submit To Authorized Relay": {
+      "main": [[{ "node": "Check Status Once", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "pinData": {},
+  "tags": []
+}

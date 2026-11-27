@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "jobId": "b3d8ae3c-c172-43be-b117-c427601a49e0",
+  "idempotencyKey": "synthetic-photo-001-natural-v1",
+  "sourceSystem": "n8n-pilot",
+  "provider": "mock",
+  "operation": "image_edit",
+  "prompt": "Synthetic test only: apply a natural tone to the authorized fixture.",
+  "attachments": [
+    {
+      "reference": "https://fixtures.example.invalid/synthetic.png",
+      "mimeType": "image/png",
+      "size": 1024,
+      "checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ownerSourceSystem": "n8n-pilot",
+      "expiresAt": "2026-11-27T01:00:00Z"
+    }
+  ],
+  "outputType": "image",
+  "approvalRequired": true,
+  "createdAt": "2026-11-26T00:00:00Z",
+  "expiresAt": "2026-11-27T00:00:00Z"
+}

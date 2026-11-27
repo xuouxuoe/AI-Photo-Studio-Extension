@@ -1,0 +1,48 @@
+{
+  "name": "ai-browser-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/extension",
+    "packages/contracts",
+    "packages/gateway-sdk"
+  ],
+  "engines": {
+    "node": ">=22.19.0",
+    "npm": ">=11"
+  },
+  "scripts": {
+    "build": "npm run typecheck && npm run build --workspace @gateway/extension && node scripts/check-build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "test:chrome": "node tests/e2e/chrome-smoke.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:phase0": "node scripts/check-phase0.mjs",
+    "verify:phase1": "node scripts/verify-phase1.mjs",
+    "verify:phase2": "node scripts/verify-phase1.mjs --phase2",
+    "test:phase2": "node tests/e2e/chrome-smoke.mjs --queue",
+    "verify:phase3": "node scripts/verify-phase1.mjs --phase3",
+    "test:phase3": "node tests/e2e/chrome-smoke.mjs --queue --assisted"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@playwright/test": "^1.56.1",
+    "@types/chrome": "^0.1.24",
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "globals": "^16.5.0",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.4",
+    "vitest": "^3.2.4"
+  },
+  "optionalDependencies": {
+    "lightningcss-win32-x64-msvc": "1.33.0"
+  }
+}

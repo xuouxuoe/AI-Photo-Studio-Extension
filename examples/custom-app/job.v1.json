@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "jobId": "59e840e3-3d42-42c4-899b-54765db48d41",
+  "idempotencyKey": "synthetic-text-001-v1",
+  "sourceSystem": "custom-app-pilot",
+  "provider": "chatgpt-web",
+  "operation": "text",
+  "prompt": "Synthetic test only: summarize this fictional sentence: the sample gateway is offline.",
+  "attachments": [],
+  "outputType": "text",
+  "approvalRequired": true,
+  "createdAt": "2026-11-26T00:00:00Z",
+  "expiresAt": "2026-11-27T00:00:00Z"
+}

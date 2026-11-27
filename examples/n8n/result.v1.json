@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "jobId": "b3d8ae3c-c172-43be-b117-c427601a49e0",
+  "status": "completed",
+  "outputRefs": [
+    {
+      "reference": "https://fixtures.example.invalid/output/synthetic-natural.png",
+      "mimeType": "image/png",
+      "size": 1024,
+      "checksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "ownerSourceSystem": "n8n-pilot",
+      "expiresAt": "2026-11-27T01:00:00Z"
+    }
+  ],
+  "errorCode": null,
+  "retryable": false,
+  "timestamps": {
+    "createdAt": "2026-11-26T00:00:00Z",
+    "updatedAt": "2026-11-26T00:05:00Z",
+    "completedAt": "2026-11-26T00:05:00Z"
+  }
+}

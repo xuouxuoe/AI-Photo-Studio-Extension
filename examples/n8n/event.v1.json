@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "1.0",
+  "eventId": "8c748b51-39a3-4c51-b482-6cf7fdd64fd9",
+  "jobId": "b3d8ae3c-c172-43be-b117-c427601a49e0",
+  "timestamp": "2026-11-26T00:05:00Z",
+  "type": "job.completed"
+}
